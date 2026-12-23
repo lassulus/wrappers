@@ -143,4 +143,24 @@ in
         ];
       };
   };
+
+  config = {
+    package = config.pkgs.bashInteractive;
+    extraPackages =
+      let
+        ing = cfg.integrations;
+      in
+      lib.optional ing.oh-my-posh.enable ing.oh-my-posh.package
+      ++ lib.optional ing.direnv.enable ing.direnv.package;
+
+    flags."--rcfile" = toString config.".bashrc".path;
+
+    meta.maintainers = [
+      {
+        name = "quetzal";
+        github = "quetzalcoatlerr";
+        githubId = 263242150;
+      }
+    ];
+  };
 }
