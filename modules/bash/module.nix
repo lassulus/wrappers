@@ -40,6 +40,62 @@ in
           default = true;
           description = "append history for every new session instead of replacing it";
         };
+        file = lib.mkOption {
+          type = lib.types.str;
+          default = "$HOME/.bash_history";
+          description = "location to save the history";
+        };
+        expanded = lib.mkOption {
+          type = lib.types.bool;
+          default = false;
+          description = "save timestamps with history";
+        };
+        share = lib.mkOption {
+          type = lib.types.bool;
+          default = false;
+          description = "share history between sessions";
+        };
+        save = lib.mkOption {
+          type = lib.types.int;
+          default = cfg.history.size;
+          description = "the number of history lines to save";
+        };
+        size = lib.mkOption {
+          type = lib.types.int;
+          default = 10000;
+          description = "the number of lines to keep";
+        };
+        expireDupsFirst = lib.mkOption {
+          type = lib.types.bool;
+          default = false;
+          description = "remove duplicates in the history first to make room for new commands";
+        };
+        ignoreAllDups = lib.mkOption {
+          type = lib.types.bool;
+          default = false;
+          description = "if you run the same command twice, the newer replaces the old one in history, even if its a different output";
+        };
+        ignoreDups = lib.mkOption {
+          type = lib.types.bool;
+          default = false;
+          description = "if you run the same command twice, the newer replaces the old one in history, only if it's the same output";
+        };
+        ignoreSpace = lib.mkOption {
+          type = lib.types.bool;
+          default = false;
+          description = "a command is not added to history if a space preceeds it";
+        };
+        saveNoDups = lib.mkOption {
+          type = lib.types.bool;
+          default = false;
+          description = "don't write duplicates into the history file.";
+        };
       };
+    };
+
+    extraRC = lib.mkOption {
+      type = lib.types.lines;
+      default = "";
+      description = "extra stuff to put in .zshrc, gets appended *after* all of the options";
     };
 }
