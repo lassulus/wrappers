@@ -26,4 +26,12 @@ let
     }).wrapper;
 in
 pkgs.runCommand "bash-test" { } ''
+  export HOME=(mktemp -d)
+  export TERM=dumb
+
+  got=$(${bashWrapped}/bin/bash -i -c 'echo "$BASH_TEST_MARKER"')
+  echo "marker: $got"
+  test "$got" = "rc-loaded"
+
+  touch $out
 ''
