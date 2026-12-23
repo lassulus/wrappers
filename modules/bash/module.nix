@@ -6,6 +6,14 @@
 }:
 let
   cfg = config.settings;
+  histControl = lib.concatStringsSep ":" (
+    lib.unique (
+      lib.optional cfg.history.ignoreSpace "ignorespace"
+      ++ lib.optional cfg.history.ignoreAllDups "ignoredups:erasedups"
+      ++ lib.optional cfg.history.ignoreDups "ignoredups"
+      ++ lib.optional cfg.history.saveNoDups "erasedups"
+    )
+  );
 in
 {
   _class = "wrapper";
@@ -124,6 +132,10 @@ in
           "HISTFILESIZE=${toString cfg.history.save}"
           "HISTFILE=${toString cfg.history.file}"
 
+          (lib.optionalString (histControl != "") "export HISTCONTROL=${histControl}")
+          (lib.optionalString cfg.history.expanded "export HISTTIMEFORMAT='%F %T '")
+          (lib.optionalString cfg.history.append "shopt -s histappend")
+          (lib.optionalString cfg.history.share ''export PROMPT_COMMAND="history -a''${PROMPT_COMMAND:+$PROMPT_COMMAND}"'')
 
           "# Extra Content"
 
