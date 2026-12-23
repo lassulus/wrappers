@@ -107,6 +107,14 @@ in
       description = "extra stuff to put in .zshrc, gets appended *after* all of the options";
     };
 
+    # Generate this if you need a file read by non-interactibe shells, the config.env.BASH_ENV points to it
+    # ".bashNonInt" = lib.mkOption {
+    #   type = wlib.types.file config.pkgsl
+    #   defaul.content = builtins.concatStringsSep "\n" [
+    #
+    #   ];
+    # };
+
     ".bashrc" =
       let
         ing = cfg.integrations;
@@ -152,6 +160,8 @@ in
       in
       lib.optional ing.oh-my-posh.enable ing.oh-my-posh.package
       ++ lib.optional ing.direnv.enable ing.direnv.package;
+
+    # env.BASH_ENV = toString config.".bashNonInt".path;
 
     flags."--rcfile" = toString config.".bashrc".path;
 
