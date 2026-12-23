@@ -98,4 +98,37 @@ in
       default = "";
       description = "extra stuff to put in .zshrc, gets appended *after* all of the options";
     };
+
+    ".bashrc" =
+      let
+        ing = cfg.integrations;
+      in
+      lib.mkOption {
+        type = wlib.types.file config.pkgs;
+        default.content = builtins.concatStringsSep "\n" [
+
+          "# Aliases"
+
+          (lib.concatMapAttrsStringSep "\n" (
+            k: v: ''alias -- ${k}="${lib.escapeShellArg v}"''
+          ) cfg.shellAliases)
+
+          "# Integrations"
+
+          (lib.optionalString ing.oh-my-posh.enable ''eval "$(oh-my-posh init bash)"'')
+          (lib.optionalString ing.direnv.enable ''eval "$(direnv hook bash)"'')
+
+          "# History"
+
+          "HISTSIZE=${toString cfg.history.size}"
+          "HISTFILESIZE=${toString cfg.history.save}"
+          "HISTFILE=${toString cfg.history.file}"
+
+
+          "# Extra Content"
+
+          config.extraRC
+        ];
+      };
+  };
 }
